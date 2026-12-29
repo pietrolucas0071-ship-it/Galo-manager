@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galo Manager</title>
+<style>
+body{margin:0;background:#101510;color:white;font-family:Arial,sans-serif}
+header{background:#17251a;padding:20px;text-align:center;border-bottom:3px solid #a7e34b}
+h1{margin:0;color:#a7e34b}
+main{padding:15px;max-width:700px;margin:auto}
+.card{background:#202b22;padding:15px;border-radius:12px;margin:12px 0}
+button{background:#a7e34b;color:#14200f;border:0;padding:13px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+input,select{padding:12px;width:90%;margin:7px 0;border-radius:7px}
+.player{padding:10px;border-bottom:1px solid #455348}
+</style>
+</head>
+<body>
+<header>
+<h1>GALO MANAGER</h1>
+<p>Atlético Mineiro • Presidente Pietro</p>
+</header>
+<main>
+<div class="card">
+<h2>Carreira 2013</h2>
+<p>Orçamento: €50.000.000</p>
+<p>Temporada: <span id="season">2013</span></p>
+</div>
+<div class="card">
+<button onclick="show('elenco')">Elenco</button>
+<button onclick="show('mercado')">Mercado</button>
+<button onclick="show('competicoes')">Competições</button>
+<button onclick="show('partidas')">Partidas</button>
+<button onclick="show('estadio')">Estádio</button>
+<button onclick="show('financas')">Finanças</button>
+</div>
+<div id="content" class="card">
+<h2>Bem-vindo, Presidente!</h2>
+<p>Seu objetivo é conquistar todos os títulos com o Galo!</p>
+</div>
+</main>
+<script>
+let budget=50000000;
+let season=2013;
+let players=[
+["Victor","GOL",82],
+["Giovanni","GOL",70],
+["Marcos Rocha","LD",79],
+["Réver","ZAG",83],
+["Leonardo Silva","ZAG",82],
+["Júnior César","LE",76],
+["Pierre","VOL",78],
+["Leandro Donizete","VOL",77],
+["Ronaldinho","MEI",88],
+["Bernard","MEI",82],
+["Guilherme","MEI",78],
+["Diego Tardelli","ATA",84],
+["Jô","ATA",82],
+["Luan","ATA",75]
+];
+let history=[];
+function show(page){
+let c=document.getElementById("content");
+if(page==="elenco"){
+c.innerHTML="<h2>Elenco do Atlético-MG</h2>"+players.map(p=>`<div class="player"><b>${p[0]}</b> — ${p[1]} | GER ${p[2]}</div>`).join("");
+}
+if(page==="mercado"){
+c.innerHTML=`<h2>Mercado</h2><p>Orçamento: €${budget.toLocaleString("pt-BR")}</p>
+<input id="name" placeholder="Nome do jogador">
+<select id="position"><option>ATA</option><option>MEI</option><option>VOL</option><option>ZAG</option><option>GOL</option><option>LD</option><option>LE</option></select>
+<input id="price" type="number" placeholder="Preço em euros">
+<button onclick="buy()">Contratar</button>`;
+}
+if(page==="competicoes"){
+c.innerHTML="<h2>Competições</h2>"+["Brasileirão","Copa do Brasil","Libertadores","Sul-Americana","Mundial de Clubes","Amistosos internacionais"].map(x=>`<div class="player">🏆 ${x}</div>`).join("");
+}
+if(page==="partidas"){
+c.innerHTML=`<h2>Partidas</h2><input id="opponent" placeholder="Nome do adversário"><button onclick="play()">Jogar partida</button><h3>Resultados</h3>${history.join("<br>")}`;
+}
+if(page==="estadio"){
+c.innerHTML=`<h2>Estádio</h2><p>Capacidade: 23.000 lugares</p><p>Reforma e ampliação disponíveis em breve.</p>`;
+}
+if(page==="financas"){
+c.innerHTML=`<h2>Finanças</h2><h3>Orçamento: €${budget.toLocaleString("pt-BR")}</h3>`;
+}
+}
+function buy(){
+let name=document.getElementById("name").value;
+let price=Number(document.getElementById("price").value);
+let pos=document.getElementById("position").value;
+if(!name||price<=0){alert("Preencha os dados.");return;}
+if(price>budget){alert("Dinheiro insuficiente!");return;}
+budget-=price;
+players.push([name,pos,70]);
+alert(name+" contratado!");
+show("mercado");
+}
+function play(){
+let opp=document.getElementById("opponent").value;
+if(!opp){alert("Digite o adversário.");return;}
+let a=Math.floor(Math.random()*4);
+let b=Math.floor(Math.random()*4);
+let result=`Atlético-MG ${a} x ${b} ${opp}`;
+history.push(result);
+alert(result);
+show("partidas");
+}
+</script>
+</body>
+</html>
